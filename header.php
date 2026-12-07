@@ -49,14 +49,17 @@
       </div>
 
       <?php
-      // Not on a blog post. The posts are written in English and kept
-      // on the English site, so the switch would offer a French one
-      // that is not there - and the reader would find out by landing
-      // on nothing.
-      if ( ! is_singular( 'post' ) ) :
+      // On a blog post the switch cannot offer the same post in the other
+      // language - the posts are written in English and kept on the English
+      // site. It goes to the other site's news page instead, where its
+      // articles are, and is left out altogether if no address is set.
+      $uottawa_post_lang = is_singular( 'post' ) ? uottawa_post_language_url() : '';
+      $uottawa_lang_href = is_singular( 'post' ) ? $uottawa_post_lang : uottawa_language_switch_url();
+
+      if ( ! is_singular( 'post' ) || $uottawa_post_lang ) :
       ?>
       <div class="header-lang">
-        <a class="btn--lang" href="<?php echo esc_url( uottawa_language_switch_url() ); ?>" rel="noopener" lang="fr" title="Site en français">FR</a>
+        <a class="btn--lang" href="<?php echo esc_url( $uottawa_lang_href ); ?>" rel="noopener" lang="fr" title="Site en français">FR</a>
       </div>
       <?php endif; ?>
     </div>
